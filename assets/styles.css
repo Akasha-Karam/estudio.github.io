@@ -403,7 +403,7 @@ pre code {
   font-family: 'Consolas', monospace;
   font-size: 0.78rem;
   border-radius: var(--radio) var(--radio) 0 0;
-  margin: 14px 0 -14px 0;
+  margin: 14px 0 0 0;
   border-bottom: 1px solid #1a2330;
 }
 
@@ -499,7 +499,7 @@ pre code {
 }
 
 .result::before {
-  content: 'Resultat:';
+  content: 'Resultado:';
   display: block;
   color: #2c8a5d;
   font-weight: 700;
@@ -562,4 +562,176 @@ details.solution summary:hover {
   .search-bar { justify-content: center; }
   .search-bar input { width: 100%; }
   .page-title h1 { font-size: 1.6rem; }
+}
+
+/* ============== Resaltado de código (Prism) ============== */
+pre[class*="language-"] {
+  background: var(--code-bg);
+  border-radius: var(--radio);
+  padding: 16px 18px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+code[class*="language-"], pre[class*="language-"] {
+  font-family: 'Consolas', 'Monaco', monospace;
+  text-shadow: none;
+  white-space: pre;
+}
+
+/* ============== Botón copiar ============== */
+.code-wrapper {
+  position: relative;
+  margin: 14px 0;
+}
+.code-wrapper > pre {
+  margin: 0 !important;
+}
+.code-header + .code-wrapper {
+  margin-top: 0;
+}
+.code-header + .code-wrapper > pre {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cfd8e3;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  font-size: 0.72rem;
+  padding: 3px 9px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s;
+  font-family: inherit;
+}
+.code-wrapper:hover .copy-btn,
+.copy-btn:focus-visible {
+  opacity: 1;
+}
+.copy-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+@media (hover: none) {
+  .copy-btn { opacity: 1; }
+}
+
+/* ============== Volver arriba ============== */
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: var(--azul-medio);
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(30, 77, 123, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 90;
+}
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.back-to-top:hover {
+  background: var(--azul-oscuro);
+}
+
+/* ============== Diagramas de flujo ============== */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+  margin: 12px 0;
+}
+.flow > span {
+  background: #fff;
+  border: 1px solid var(--azul-claro);
+  color: var(--azul-oscuro);
+  border-radius: var(--radio);
+  padding: 6px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.flow > span {
+  position: relative;
+}
+.flow > span + span {
+  margin-left: 28px;
+}
+.flow > span + span::before {
+  content: '→';
+  position: absolute;
+  left: -21px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--azul-medio);
+  font-weight: 700;
+}
+.flow-vertical {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+.flow-vertical > span {
+  font-weight: 500;
+}
+.flow-vertical > span + span {
+  margin-left: 0;
+  margin-top: 26px;
+  position: relative;
+}
+.flow-vertical > span + span::before {
+  content: '↓';
+  left: 16px;
+  top: -24px;
+  transform: none;
+}
+
+/* ============== Índice plegable en móvil ============== */
+@media (max-width: 900px) {
+  .toc {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    padding: 10px 14px;
+  }
+  .toc h4 {
+    cursor: pointer;
+    margin-bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .toc h4::after {
+    content: '▾';
+    font-size: 1rem;
+    transition: transform 0.2s;
+  }
+  .toc.open h4::after {
+    transform: rotate(180deg);
+  }
+  .toc ul {
+    display: none;
+    margin-top: 10px;
+  }
+  .toc.open ul {
+    display: block;
+  }
+  .content table {
+    display: block;
+    overflow-x: auto;
+  }
 }

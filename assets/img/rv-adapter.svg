@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Segoe UI, system-ui, -apple-system, Roboto, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f6fa8"/>
+    </marker>
+    <g id="row">
+      <rect width="176" height="60" rx="6" fill="#fff" stroke="#cfe1f0"/>
+      <rect x="6" y="8" width="64" height="44" rx="4" fill="#2f6fa8" opacity="0.85"/>
+      <path d="M32,22 L32,38 L45,30 z" fill="#fff"/>
+    </g>
+  </defs>
+  <rect width="820" height="420" fill="#fafbfc"/>
+
+  <text x="130" y="34" font-size="14" font-weight="700" fill="#1e4d7b" text-anchor="middle">Lista de datos</text>
+  <text x="130" y="52" font-size="11" fill="#555" text-anchor="middle">List&lt;Video&gt;</text>
+  <g font-family="Consolas, monospace" font-size="11.5" fill="#1f1f1f">
+    <rect x="20" y="66" width="220" height="40" rx="6" fill="#fff" stroke="#cfe1f0"/>
+    <text x="30" y="91">[0] Video("Aprende Kotlin"…)</text>
+    <rect x="20" y="114" width="220" height="40" rx="6" fill="#fff" stroke="#cfe1f0"/>
+    <text x="30" y="139">[1] Video("Receta fácil"…)</text>
+    <rect x="20" y="162" width="220" height="40" rx="6" fill="#fff" stroke="#cfe1f0"/>
+    <text x="30" y="187">[2] Video("Gol del año"…)</text>
+    <rect x="20" y="210" width="220" height="40" rx="6" fill="#fff" stroke="#cfe1f0"/>
+    <text x="30" y="235">[3] Video("Tutorial Git"…)</text>
+    <text x="130" y="276" text-anchor="middle" fill="#555">⋮</text>
+    <rect x="20" y="290" width="220" height="40" rx="6" fill="#fff" stroke="#cfe1f0"/>
+    <text x="30" y="315">[999] Video("Vlog"…)</text>
+  </g>
+
+  <line x1="246" y1="200" x2="300" y2="200" stroke="#2f6fa8" stroke-width="3" marker-end="url(#a)"/>
+
+  <rect x="306" y="96" width="220" height="210" rx="10" fill="#1e4d7b"/>
+  <text x="416" y="128" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">Adapter</text>
+  <text x="416" y="148" font-size="11" fill="#cfe1f0" text-anchor="middle">une cada dato con una fila</text>
+  <g font-family="Consolas, monospace" font-size="12" fill="#fff">
+    <rect x="320" y="162" width="192" height="36" rx="5" fill="#2f6fa8"/>
+    <text x="330" y="179">1. getItemCount()</text>
+    <text x="330" y="193" font-size="10.5" fill="#cfe1f0">   → 1000</text>
+    <rect x="320" y="204" width="192" height="36" rx="5" fill="#2f6fa8"/>
+    <text x="330" y="221">2. onCreateViewHolder()</text>
+    <text x="330" y="235" font-size="10.5" fill="#cfe1f0">   crea una fila vacía</text>
+    <rect x="320" y="246" width="192" height="36" rx="5" fill="#2f6fa8"/>
+    <text x="330" y="263">3. onBindViewHolder()</text>
+    <text x="330" y="277" font-size="10.5" fill="#cfe1f0">   pinta el dato n en la fila</text>
+  </g>
+
+  <line x1="530" y1="200" x2="584" y2="200" stroke="#2f6fa8" stroke-width="3" marker-end="url(#a)"/>
+
+  <text x="690" y="34" font-size="14" font-weight="700" fill="#1e4d7b" text-anchor="middle">Filas en pantalla</text>
+  <rect x="590" y="44" width="200" height="350" rx="24" fill="#fff" stroke="#1e4d7b" stroke-width="3"/>
+  <rect x="602" y="76" width="176" height="286" fill="#eef4fa"/>
+  <use href="#row" x="602" y="84"/>
+  <text x="680" y="110" font-size="12" font-weight="700" fill="#1f1f1f">Aprende Kotlin</text>
+  <text x="680" y="127" font-size="10" fill="#555">posición 0</text>
+  <use href="#row" x="602" y="152"/>
+  <text x="680" y="178" font-size="12" font-weight="700" fill="#1f1f1f">Receta fácil</text>
+  <text x="680" y="195" font-size="10" fill="#555">posición 1</text>
+  <use href="#row" x="602" y="220"/>
+  <text x="680" y="246" font-size="12" font-weight="700" fill="#1f1f1f">Gol del año</text>
+  <text x="680" y="263" font-size="10" fill="#555">posición 2</text>
+  <use href="#row" x="602" y="288"/>
+  <text x="680" y="314" font-size="12" font-weight="700" fill="#1f1f1f">Tutorial Git</text>
+  <text x="680" y="331" font-size="10" fill="#555">posición 3</text>
+
+  <text x="410" y="360" font-size="12" fill="#555" text-anchor="middle">1000 datos, pero solo unas pocas filas reales:</text>
+  <text x="410" y="378" font-size="12" fill="#555" text-anchor="middle">el Adapter las reutiliza cambiando sus datos.</text>
+</svg>

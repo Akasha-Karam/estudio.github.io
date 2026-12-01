@@ -67,9 +67,13 @@
         <li class="sub"><a href="#viewbinding">3.3 ViewBinding</a></li>
 
         <li><a href="#recyclerview">4. RecyclerView</a></li>
-        <li class="sub"><a href="#rv-modelo">4.1 Modelo de datos</a></li>
-        <li class="sub"><a href="#rv-adapter">4.2 Adapter + ViewHolder</a></li>
-        <li class="sub"><a href="#rv-uso">4.3 Uso en Activity/Fragment</a></li>
+        <li class="sub"><a href="#rv-modelo">4.1 Data class</a></li>
+        <li class="sub"><a href="#rv-xml">4.2 XML de la fila</a></li>
+        <li class="sub"><a href="#rv-viewholder">4.3 ViewHolder</a></li>
+        <li class="sub"><a href="#rv-adapter">4.4 Adapter</a></li>
+        <li class="sub"><a href="#rv-uso">4.5 Uso en el Fragment</a></li>
+        <li class="sub"><a href="#rv-layoutmanager">4.6 LayoutManager</a></li>
+        <li class="sub"><a href="#rv-resumen">4.7 Resumen</a></li>
 
         <li><a href="#dialogos">5. Diálogos</a></li>
         <li class="sub"><a href="#alertdialog">5.1 AlertDialog</a></li>
@@ -452,20 +456,88 @@ override fun onDestroyView() {
       <section id="recyclerview">
         <h2>4. RecyclerView</h2>
 
-        <p>El <strong>RecyclerView</strong> es el componente para mostrar listas o
-          grids de elementos. Recicla las vistas cuando se hace scroll, lo que lo hace
-          muy eficiente incluso con miles de elementos. Reemplaza al antiguo
-          <code>ListView</code>.</p>
+        <p>El <strong>RecyclerView</strong> es el componente de Android para mostrar una
+          <strong>lista</strong> o una <strong>cuadrícula (grid)</strong> de elementos:
+          los vídeos del inicio de YouTube, los chats de WhatsApp, las fotos de tu galería…
+          Casi cualquier pantalla con elementos que se repiten y se pueden desplazar es un
+          RecyclerView.</p>
 
-        <p>Un RecyclerView tiene <strong>cuatro piezas</strong>:</p>
+        <p>Su gran ventaja es que los elementos <strong>se cargan a medida que haces
+          scroll</strong>. Solo se crean las filas que caben en pantalla (más un par de
+          reserva). Cuando bajas, la fila que sale por arriba <strong>no se destruye</strong>:
+          se <em>recicla</em> y vuelve a entrar por abajo con los datos del siguiente
+          elemento. Por eso es muy ligero, incluso con miles de elementos: si YouTube te
+          muestra 1000 vídeos, en memoria solo existen unas 8–10 filas.</p>
+
+        <figure class="figure">
+          <img src="assets/img/rv-esquema.svg" alt="Esquema del reciclaje: la fila del vídeo 1 sale por arriba y vuelve a entrar por abajo con los datos del vídeo 6">
+          <figcaption>Al hacer scroll, la fila que sale por arriba se reutiliza para el elemento que entra por abajo.</figcaption>
+        </figure>
+
+        <div class="note">
+          <div class="note-title">¿Y el antiguo ListView?</div>
+          <p>El RecyclerView <strong>reemplaza</strong> al antiguo <code>ListView</code>.
+            ListView también podía reutilizar filas, pero <strong>no te obligaba</strong>:
+            si el programador no lo hacía bien, se creaban vistas nuevas y se buscaban con
+            <code>findViewById()</code> en cada scroll, lo que lo hacía <strong>más
+            pesado</strong>. RecyclerView obliga a usar un <strong>ViewHolder</strong>, así
+            que el reciclaje siempre ocurre. Además permite listas horizontales y
+            cuadrículas cambiando solo el LayoutManager.</p>
+        </div>
+
+        <p>Un RecyclerView se monta con estas <strong>piezas</strong>:</p>
         <ol>
           <li><strong>Modelo de datos</strong> (data class) — qué se va a mostrar.</li>
+          <li><strong>XML de la fila</strong> — cómo se ve cada elemento.</li>
           <li><strong>ViewHolder</strong> — referencia a las vistas de cada fila.</li>
           <li><strong>Adapter</strong> — conecta los datos con las vistas.</li>
           <li><strong>LayoutManager</strong> — cómo se disponen los elementos (vertical, grid…).</li>
         </ol>
 
-        <h3 id="rv-modelo">4.1 Modelo de datos</h3>
+        <h3 id="rv-modelo">4.1 Data class (modelo de datos)</h3>
+
+        <p>Lo primero es decidir <strong>qué datos tiene cada elemento</strong> de la lista.
+          Cada elemento será un objeto de una <code>data class</code>, y la lista completa
+          será una <code>List</code> de esos objetos.</p>
+
+        <p><strong>Ejemplo con YouTube:</strong> en la pantalla de inicio, cada vídeo
+          tiene una <strong>imagen</strong> (la miniatura), un <strong>título</strong> y un
+          <strong>subtítulo</strong> (canal, visualizaciones y fecha).</p>
+
+        <figure class="figure">
+          <img src="assets/img/rv-dataclass.svg" alt="Pantalla de inicio de YouTube con flechas señalando la miniatura (thumbnailUrl), el título (title) y el subtítulo (subtitle) de un vídeo">
+          <figcaption>Cada parte de un vídeo se convierte en una propiedad de la data class.</figcaption>
+        </figure>
+
+        <ul>
+          <li><code>title</code> y <code>subtitle</code> son textos → <code>String</code>.</li>
+          <li>La imagen se puede guardar de dos formas:
+            <ul>
+              <li>Como <code>String</code> con la <strong>URL</strong> de la imagen (lo normal
+                si viene de internet; se carga con una librería como Glide, ver apartado 8).</li>
+              <li>Como <code>Int</code> con el <strong>id del drawable</strong>
+                (<code>R.drawable.mi_imagen</code>) si la imagen está dentro de la app.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="code-header">model/Video.kt</div>
+<pre><code>data class Video(
+    val thumbnailUrl: String,
+    val title: String,
+    val subtitle: String
+)</code></pre>
+
+        <div class="code-header">model/Video.kt (imagen local)</div>
+<pre><code>data class Video(
+    val thumbnailRes: Int,
+    val title: String,
+    val subtitle: String
+)</code></pre>
+
+        <p>En el resto del apartado usaremos un ejemplo más sencillo: una lista de
+          <strong>tareas</strong>, donde cada tarea tiene un id, un título y unos puntos.
+          La idea es exactamente la misma.</p>
 
         <div class="code-header">model/Task.kt</div>
 <pre><code>data class Task(
@@ -474,18 +546,120 @@ override fun onDestroyView() {
     val points: Int
 )</code></pre>
 
-        <h3 id="rv-adapter">4.2 Adapter + ViewHolder</h3>
+        <div class="note success">
+          <div class="note-title">¿Por qué data class?</div>
+          <p>Kotlin genera solo <code>equals()</code>, <code>toString()</code> y
+            <code>copy()</code>. Es perfecta para clases que solo guardan datos.</p>
+        </div>
 
-        <p>El <strong>Adapter</strong> implementa tres métodos esenciales:</p>
+        <h3 id="rv-xml">4.2 XML de la fila</h3>
 
-        <table>
-          <thead><tr><th>Método</th><th>Para qué</th></tr></thead>
-          <tbody>
-            <tr><td><code>onCreateViewHolder()</code></td><td>Crea una nueva fila (infla el XML).</td></tr>
-            <tr><td><code>getItemCount()</code></td><td>Cuántos elementos hay en total.</td></tr>
-            <tr><td><code>onBindViewHolder()</code></td><td>Pinta los datos de la posición <em>n</em> en el ViewHolder.</td></tr>
-          </tbody>
-        </table>
+        <p>Cada fila de la lista tiene <strong>su propio diseño</strong>, en un XML aparte
+          (no en el del Fragment). Ese XML describe <strong>una sola fila</strong>; el
+          RecyclerView lo repetirá tantas veces como haga falta.</p>
+
+        <p>En YouTube, el XML de la fila sería una tarjeta con un <code>ImageView</code>
+          para la miniatura y dos <code>TextView</code> para el título y el subtítulo:</p>
+
+        <figure class="figure">
+          <img src="assets/img/rv-xml.svg" alt="Una tarjeta de vídeo de YouTube marcando el ImageView de la miniatura y los TextView del título y el subtítulo">
+          <figcaption>Una sola tarjeta de vídeo: un ImageView y dos TextView.</figcaption>
+        </figure>
+
+        <p>Para nuestras tareas, la fila tiene dos <code>TextView</code>: el título y los puntos.</p>
+
+        <div class="code-header">res/layout/item_task.xml</div>
+<pre><code>&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="16dp"&gt;
+
+    &lt;TextView
+        android:id="@+id/txtTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textSize="16sp" /&gt;
+
+    &lt;TextView
+        android:id="@+id/txtPoints"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textStyle="bold" /&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+
+        <p>Gracias a <strong>ViewBinding</strong> (apartado 3.3), este XML genera
+          automáticamente la clase <code>ItemTaskBinding</code>
+          (<code>item_task.xml</code> → <code>ItemTaskBinding</code>), con una propiedad por
+          cada id: <code>binding.txtTitle</code> y <code>binding.txtPoints</code>. En el
+          ejemplo de YouTube, <code>item_video.xml</code> generaría
+          <code>ItemVideoBinding</code>.</p>
+
+        <div class="note warning">
+          <div class="note-title">Cuidado con la altura</div>
+          <p>La raíz de la fila debe tener <code>layout_height="wrap_content"</code>. Si
+            pones <code>match_parent</code>, cada fila ocupará la pantalla entera.</p>
+        </div>
+
+        <h3 id="rv-viewholder">4.3 ViewHolder</h3>
+
+        <p>El <strong>ViewHolder</strong> es una <strong>"caja" que guarda las vistas de una
+          fila</strong> (el ImageView, los TextView…). Cada fila de la pantalla tiene su
+          propio ViewHolder.</p>
+
+        <figure class="figure">
+          <img src="assets/img/rv-viewholder.svg" alt="Una fila de YouTube destacada y, al lado, una caja ViewHolder que guarda sus vistas: imgThumbnail, txtTitle y txtSubtitle">
+          <figcaption>El ViewHolder guarda las vistas de una fila para poder rellenarlas rápido.</figcaption>
+        </figure>
+
+        <p><strong>¿Por qué existe?</strong> Buscar las vistas dentro del XML cuesta
+          trabajo. Si se hiciera cada vez que una fila aparece al hacer scroll, la lista iría
+          a tirones. Con el ViewHolder las vistas se buscan <strong>una sola vez</strong>,
+          al crear la fila, y quedan guardadas. Cuando la fila se recicla, el RecyclerView
+          reutiliza el ViewHolder completo y solo hay que cambiar los datos.</p>
+
+        <div class="code-header">TaskViewHolder (dentro de TasksAdapter)</div>
+<pre><code>inner class TaskViewHolder(
+    private val binding: ItemTaskBinding
+) : RecyclerView.ViewHolder(binding.root) {
+
+    fun bind(task: Task) {
+        binding.txtTitle.text  = task.title
+        binding.txtPoints.text = task.points.toString()
+        binding.root.setOnClickListener { onClick(task) }
+    }
+}</code></pre>
+
+        <ul>
+          <li>Recibe el <code>ItemTaskBinding</code> (las vistas de la fila ya guardadas).</li>
+          <li>Pasa <code>binding.root</code> (la vista raíz de la fila) a
+            <code>RecyclerView.ViewHolder</code>.</li>
+          <li><strong><code>bind(task)</code></strong> rellena la fila con los datos de una
+            tarea: pone el título, los puntos (convertidos a texto con
+            <code>toString()</code>) y el listener de click. Se llama cada vez que la fila va
+            a mostrar un elemento, también cuando se recicla.</li>
+          <li>Es <code>inner class</code> para poder usar <code>onClick</code>, que es una
+            propiedad del Adapter.</li>
+        </ul>
+
+        <div class="note warning">
+          <div class="note-title">Rellena siempre todos los campos</div>
+          <p>Como las filas se reciclan, si en <code>bind()</code> te olvidas de asignar un
+            campo, se verá el dato del elemento anterior que usó esa fila.</p>
+        </div>
+
+        <h3 id="rv-adapter">4.4 Adapter</h3>
+
+        <p>El <strong>Adapter</strong> es el que <strong>une los datos con las filas</strong>:
+          sabe cuántos elementos hay, crea las filas cuando hacen falta y pone en cada fila
+          los datos que le tocan.</p>
+
+        <figure class="figure">
+          <img src="assets/img/rv-adapter.svg" alt="Esquema: a la izquierda la lista de datos, en el centro el Adapter con sus tres métodos y a la derecha las filas en el móvil">
+          <figcaption>El Adapter está en medio: toma cada dato de la lista y lo pinta en una fila.</figcaption>
+        </figure>
 
         <div class="code-header">adapter/TasksAdapter.kt</div>
 <pre><code>class TasksAdapter(
@@ -522,7 +696,75 @@ override fun onDestroyView() {
     }
 }</code></pre>
 
-        <h3 id="rv-uso">4.3 Uso en la Activity / Fragment</h3>
+        <h4>Parámetros</h4>
+        <ul>
+          <li><code>tasks: List&lt;Task&gt;</code> — la lista de datos que se va a mostrar.
+            Es <code>var</code> porque se puede cambiar después con
+            <code>updateTasks()</code>.</li>
+          <li><code>onClick: (Task) -&gt; Unit</code> — una función (lambda) que se ejecuta al
+            pulsar una fila. Así el Adapter no decide qué pasa al pulsar: lo decide el
+            Fragment que lo crea.</li>
+          <li>Hereda de <code>RecyclerView.Adapter&lt;TasksAdapter.TaskViewHolder&gt;</code>:
+            le dice al RecyclerView qué tipo de ViewHolder usa.</li>
+        </ul>
+
+        <h4>Los tres métodos, en el orden en que se ejecutan</h4>
+        <table>
+          <thead><tr><th>Orden</th><th>Método</th><th>Para qué</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><code>getItemCount()</code></td><td>Cuántos elementos hay en total. El RecyclerView lo pregunta primero para saber hasta dónde se puede hacer scroll.</td></tr>
+            <tr><td>2</td><td><code>onCreateViewHolder()</code></td><td>Crea una nueva fila (infla el XML) y su ViewHolder. Solo se llama para las filas necesarias, no para cada elemento.</td></tr>
+            <tr><td>3</td><td><code>onBindViewHolder()</code></td><td>Pinta los datos de la posición <em>n</em> en el ViewHolder. Se llama cada vez que una fila aparece en pantalla.</td></tr>
+          </tbody>
+        </table>
+
+        <p>En <code>onCreateViewHolder()</code>, el <code>false</code> de
+          <code>inflate(..., parent, false)</code> significa "no añadas la fila al padre
+          todavía": de eso se encarga el RecyclerView. El parámetro
+          <code>viewType</code> sirve si hay filas de distintos tipos; en una lista sencilla
+          no se usa.</p>
+
+        <h4>Ejemplo paso a paso: cómo se reciclan las filas</h4>
+        <p>Imagina una lista de 1000 tareas y una pantalla donde caben 8 filas:</p>
+        <ol>
+          <li><code>getItemCount()</code> devuelve <strong>1000</strong>.</li>
+          <li>Se llama a <code>onCreateViewHolder()</code> unas <strong>10 veces</strong>:
+            las 8 filas visibles más un par de reserva.</li>
+          <li>Se llama a <code>onBindViewHolder()</code> con las posiciones 0, 1, 2… para
+            rellenar esas filas.</li>
+          <li>Haces scroll hacia abajo: la fila de la <strong>posición 0</strong> sale por
+            arriba y se guarda para reutilizarla.</li>
+          <li>Tiene que aparecer la <strong>posición 10</strong>. No se crea ninguna fila
+            nueva: se reutiliza la que tenía la posición 0 y se llama a
+            <code>onBindViewHolder(holder, 10)</code>, que sobrescribe su título y sus
+            puntos.</li>
+          <li>Así sigue hasta el final: 1000 tareas mostradas con solo unas 10 filas reales.</li>
+        </ol>
+
+        <h4><code>updateTasks()</code></h4>
+        <p>Sirve para <strong>cambiar los datos</strong> de una lista que ya se está
+          mostrando (por ejemplo, cuando llegan tareas nuevas de una API o del ViewModel),
+          sin crear un Adapter nuevo. Sustituye la lista y llama a
+          <code>notifyDataSetChanged()</code>, que avisa al RecyclerView de que los datos han
+          cambiado para que vuelva a pintar las filas.</p>
+
+        <div class="note">
+          <div class="note-title">Nota</div>
+          <p><code>notifyDataSetChanged()</code> repinta <em>toda</em> la lista. Para listas
+            grandes que cambian a menudo existe <code>ListAdapter</code> con
+            <code>DiffUtil</code>, que solo actualiza las filas que han cambiado.</p>
+        </div>
+
+        <h3 id="rv-uso">4.5 Uso en el Fragment</h3>
+
+        <p>Por último, hay que conectar todo en la pantalla. El RecyclerView tiene que
+          estar en el XML del Fragment:</p>
+
+        <div class="code-header">res/layout/fragment_home.xml</div>
+<pre><code>&lt;androidx.recyclerview.widget.RecyclerView
+    android:id="@+id/recyclerView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" /&gt;</code></pre>
 
         <div class="code-header">HomeFragment.kt</div>
 <pre><code>override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -540,14 +782,77 @@ override fun onDestroyView() {
     binding.recyclerView.adapter       = adapter
 }</code></pre>
 
-        <div class="note">
-          <div class="note-title">LayoutManager</div>
-          <ul>
-            <li><code>LinearLayoutManager</code> → lista vertical (más común) u horizontal.</li>
-            <li><code>GridLayoutManager(ctx, columnas)</code> → cuadrícula.</li>
-            <li><code>StaggeredGridLayoutManager</code> → cuadrícula tipo Pinterest.</li>
-          </ul>
+        <h4>Pasos</h4>
+        <ol>
+          <li>Se hace en <code>onViewCreated()</code>, cuando el binding del Fragment ya
+            existe.</li>
+          <li><strong>Crear el Adapter</strong> pasándole la lista de datos y la lambda
+            <code>onClick</code> (aquí solo escribe en el Log la tarea pulsada).</li>
+          <li><strong>Asignar el LayoutManager</strong> al RecyclerView.</li>
+          <li><strong>Asignar el Adapter</strong> al RecyclerView.</li>
+        </ol>
+
+        <div class="note danger">
+          <div class="note-title">Sin LayoutManager no se ve nada</div>
+          <p>El RecyclerView no sabe por sí solo <strong>dónde colocar</strong> las filas
+            (una debajo de otra, al lado, en cuadrícula…). Esa tarea, y decidir qué filas
+            se ven y cuáles se reciclan, es del LayoutManager. Si no lo asignas, la lista
+            sale <strong>vacía</strong> y en el Logcat aparece
+            <code>No layout manager attached; skipping layout</code>.</p>
         </div>
+
+        <h3 id="rv-layoutmanager">4.6 LayoutManager</h3>
+
+        <p>El <strong>LayoutManager</strong> decide <strong>cómo se colocan</strong> las
+          filas. El Adapter y el ViewHolder no cambian: cambiando solo el LayoutManager,
+          la misma lista puede verse en vertical, en horizontal o en cuadrícula.</p>
+
+        <figure class="figure">
+          <img src="assets/img/rv-layoutmanager.svg" alt="Cuatro móviles: lista vertical (YouTube), lista horizontal (Netflix), cuadrícula (Instagram) y cuadrícula escalonada (Pinterest)">
+          <figcaption>Los tipos de LayoutManager, cada uno con una app que lo usa.</figcaption>
+        </figure>
+
+        <table>
+          <thead><tr><th>LayoutManager</th><th>Colocación</th><th>Ejemplo real</th></tr></thead>
+          <tbody>
+            <tr><td><code>LinearLayoutManager</code></td><td>Lista vertical (la más común).</td><td>Inicio de YouTube, chats de WhatsApp.</td></tr>
+            <tr><td><code>LinearLayoutManager</code> horizontal</td><td>Lista horizontal que se desliza de lado.</td><td>Carruseles de Netflix o de Play Store.</td></tr>
+            <tr><td><code>GridLayoutManager(ctx, columnas)</code></td><td>Cuadrícula con columnas iguales.</td><td>Perfil de Instagram, Google Fotos.</td></tr>
+            <tr><td><code>StaggeredGridLayoutManager</code></td><td>Cuadrícula tipo Pinterest: elementos de distintas alturas.</td><td>Pinterest.</td></tr>
+          </tbody>
+        </table>
+
+<pre><code>binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
+
+binding.recyclerView.layoutManager =
+    LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+
+binding.recyclerView.layoutManager = GridLayoutManager(requireContext(), 3)
+
+binding.recyclerView.layoutManager =
+    StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL)</code></pre>
+
+        <h3 id="rv-resumen">4.7 Resumen del flujo</h3>
+
+        <figure class="figure">
+          <img src="assets/img/rv-flujo.svg" alt="Flujo: Data class, XML de la fila, ViewHolder, Adapter, LayoutManager, RecyclerView">
+        </figure>
+
+        <ol>
+          <li><strong>Data class:</strong> define qué datos tiene cada elemento
+            (<code>Task</code>, <code>Video</code>).</li>
+          <li><strong>XML de la fila:</strong> diseña cómo se ve una fila y genera su binding
+            (<code>ItemTaskBinding</code>).</li>
+          <li><strong>ViewHolder:</strong> guarda las vistas de una fila y las rellena con
+            <code>bind()</code>.</li>
+          <li><strong>Adapter:</strong> une la lista de datos con las filas
+            (<code>getItemCount</code> → <code>onCreateViewHolder</code> →
+            <code>onBindViewHolder</code>).</li>
+          <li><strong>LayoutManager:</strong> decide cómo se colocan (lista, horizontal,
+            cuadrícula…).</li>
+          <li><strong>RecyclerView:</strong> lo muestra todo y recicla las filas al hacer
+            scroll.</li>
+        </ol>
       </section>
 
       <!-- ================================================== -->

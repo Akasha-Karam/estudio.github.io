@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 440" font-family="Segoe UI, system-ui, -apple-system, Roboto, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d28a2a"/>
+    </marker>
+    <clipPath id="screen"><rect x="52" y="60" width="236" height="350"/></clipPath>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6fa8"/><stop offset="1" stop-color="#1e4d7b"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ddc84"/><stop offset="1" stop-color="#1ca764"/></linearGradient>
+  </defs>
+  <rect width="780" height="440" fill="#fafbfc"/>
+
+  <rect x="40" y="20" width="260" height="410" rx="28" fill="#fff" stroke="#1e4d7b" stroke-width="3"/>
+  <rect x="140" y="34" width="60" height="6" rx="3" fill="#cfe1f0"/>
+  <g clip-path="url(#screen)">
+    <rect x="52" y="60" width="236" height="350" fill="#fff"/>
+    <g opacity="0.45">
+      <rect x="52" y="64" width="236" height="90" fill="url(#g2)"/>
+      <circle cx="68" cy="170" r="10" fill="#cfe1f0"/>
+      <rect x="86" y="162" width="170" height="9" rx="3" fill="#999"/>
+      <rect x="86" y="177" width="120" height="7" rx="3" fill="#bbb"/>
+    </g>
+    <rect x="52" y="196" width="236" height="120" fill="url(#g1)"/>
+    <path d="M160,240 L160,272 L186,256 z" fill="#fff" opacity="0.9"/>
+    <circle cx="68" cy="334" r="11" fill="#cfe1f0"/>
+    <text x="86" y="336" font-size="12" font-weight="700" fill="#1f1f1f">Aprende Kotlin en 10 minutos</text>
+    <text x="86" y="353" font-size="9.5" fill="#555">CódigoFácil · 120 K vistas</text>
+    <g opacity="0.45">
+      <rect x="52" y="372" width="236" height="60" fill="url(#g2)"/>
+    </g>
+  </g>
+  <rect x="48" y="192" width="244" height="172" rx="6" fill="none" stroke="#d28a2a" stroke-width="4"/>
+
+  <path d="M296,278 C340,278 350,230 396,230" fill="none" stroke="#d28a2a" stroke-width="3" marker-end="url(#a)"/>
+
+  <rect x="400" y="80" width="360" height="300" rx="10" fill="#fdf6e9" stroke="#d28a2a" stroke-width="2"/>
+  <text x="420" y="112" font-size="18" font-weight="700" fill="#8a5a18">ViewHolder</text>
+  <text x="420" y="132" font-size="12" fill="#555">una "caja" que guarda las vistas de esta fila</text>
+
+  <rect x="420" y="148" width="320" height="40" rx="6" fill="#fff" stroke="#cfe1f0"/>
+  <text x="434" y="173" font-size="13" fill="#1e4d7b" font-family="Consolas, monospace">binding.imgThumbnail</text>
+  <text x="726" y="173" font-size="12" fill="#555" text-anchor="end">ImageView</text>
+  <rect x="420" y="196" width="320" height="40" rx="6" fill="#fff" stroke="#cfe1f0"/>
+  <text x="434" y="221" font-size="13" fill="#1e4d7b" font-family="Consolas, monospace">binding.txtTitle</text>
+  <text x="726" y="221" font-size="12" fill="#555" text-anchor="end">TextView</text>
+  <rect x="420" y="244" width="320" height="40" rx="6" fill="#fff" stroke="#cfe1f0"/>
+  <text x="434" y="269" font-size="13" fill="#1e4d7b" font-family="Consolas, monospace">binding.txtSubtitle</text>
+  <text x="726" y="269" font-size="12" fill="#555" text-anchor="end">TextView</text>
+
+  <rect x="420" y="300" width="320" height="62" rx="6" fill="#1e2a38"/>
+  <text x="434" y="324" font-size="12.5" fill="#3ddc84" font-family="Consolas, monospace">fun bind(video: Video)</text>
+  <text x="434" y="346" font-size="12" fill="#e6e6e6">rellena las 3 vistas con los datos</text>
+</svg>

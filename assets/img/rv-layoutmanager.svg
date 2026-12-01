@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" font-family="Segoe UI, system-ui, -apple-system, Roboto, Arial, sans-serif">
+  <defs>
+    <clipPath id="c1"><rect x="35" y="50" width="150" height="240"/></clipPath>
+    <clipPath id="c2"><rect x="240" y="50" width="150" height="240"/></clipPath>
+    <clipPath id="c3"><rect x="445" y="50" width="150" height="240"/></clipPath>
+    <clipPath id="c4"><rect x="650" y="50" width="150" height="240"/></clipPath>
+  </defs>
+  <rect width="840" height="400" fill="#fafbfc"/>
+
+  <g>
+    <rect x="25" y="20" width="170" height="290" rx="20" fill="#fff" stroke="#1e4d7b" stroke-width="2.5"/>
+    <g clip-path="url(#c1)">
+      <rect x="35" y="50" width="150" height="240" fill="#eef4fa"/>
+      <rect x="35" y="54" width="150" height="70" fill="#2f6fa8"/>
+      <rect x="40" y="130" width="110" height="7" rx="3" fill="#999"/>
+      <rect x="40" y="142" width="80" height="6" rx="3" fill="#bbb"/>
+      <rect x="35" y="160" width="150" height="70" fill="#1ca764"/>
+      <rect x="40" y="236" width="110" height="7" rx="3" fill="#999"/>
+      <rect x="40" y="248" width="80" height="6" rx="3" fill="#bbb"/>
+      <rect x="35" y="266" width="150" height="70" fill="#d28a2a"/>
+    </g>
+    <text x="110" y="336" font-size="12.5" font-weight="700" fill="#1e4d7b" text-anchor="middle">Lista vertical</text>
+    <text x="110" y="354" font-size="10.5" fill="#1f1f1f" text-anchor="middle" font-family="Consolas, monospace">LinearLayoutManager</text>
+    <text x="110" y="374" font-size="11" fill="#555" text-anchor="middle">Inicio de YouTube, WhatsApp</text>
+  </g>
+
+  <g>
+    <rect x="230" y="20" width="170" height="290" rx="20" fill="#fff" stroke="#1e4d7b" stroke-width="2.5"/>
+    <g clip-path="url(#c2)">
+      <rect x="240" y="50" width="150" height="240" fill="#eef4fa"/>
+      <text x="246" y="70" font-size="10" font-weight="700" fill="#1f1f1f">Tendencias</text>
+      <rect x="246" y="78" width="58" height="84" rx="4" fill="#2f6fa8"/>
+      <rect x="310" y="78" width="58" height="84" rx="4" fill="#1ca764"/>
+      <rect x="374" y="78" width="58" height="84" rx="4" fill="#d28a2a"/>
+      <text x="246" y="186" font-size="10" font-weight="700" fill="#1f1f1f">Para ti</text>
+      <rect x="246" y="194" width="58" height="84" rx="4" fill="#8e44ad"/>
+      <rect x="310" y="194" width="58" height="84" rx="4" fill="#2f6fa8"/>
+      <rect x="374" y="194" width="58" height="84" rx="4" fill="#1ca764"/>
+    </g>
+    <text x="315" y="302" font-size="14" fill="#2f6fa8" text-anchor="middle">⟵ ⟶</text>
+    <text x="315" y="336" font-size="12.5" font-weight="700" fill="#1e4d7b" text-anchor="middle">Lista horizontal</text>
+    <text x="315" y="354" font-size="10.5" fill="#1f1f1f" text-anchor="middle" font-family="Consolas, monospace">LinearLayoutManager(HORIZONTAL)</text>
+    <text x="315" y="374" font-size="11" fill="#555" text-anchor="middle">Carruseles de Netflix, Play Store</text>
+  </g>
+
+  <g>
+    <rect x="435" y="20" width="170" height="290" rx="20" fill="#fff" stroke="#1e4d7b" stroke-width="2.5"/>
+    <g clip-path="url(#c3)" fill="#2f6fa8">
+      <rect x="445" y="50" width="150" height="240" fill="#eef4fa"/>
+      <rect x="447" y="52" width="47" height="47"/><rect x="496" y="52" width="47" height="47" fill="#1ca764"/><rect x="545" y="52" width="47" height="47" fill="#d28a2a"/>
+      <rect x="447" y="101" width="47" height="47" fill="#8e44ad"/><rect x="496" y="101" width="47" height="47"/><rect x="545" y="101" width="47" height="47" fill="#1ca764"/>
+      <rect x="447" y="150" width="47" height="47" fill="#d28a2a"/><rect x="496" y="150" width="47" height="47" fill="#8e44ad"/><rect x="545" y="150" width="47" height="47"/>
+      <rect x="447" y="199" width="47" height="47" fill="#1ca764"/><rect x="496" y="199" width="47" height="47" fill="#d28a2a"/><rect x="545" y="199" width="47" height="47" fill="#8e44ad"/>
+      <rect x="447" y="248" width="47" height="47"/><rect x="496" y="248" width="47" height="47" fill="#1ca764"/><rect x="545" y="248" width="47" height="47" fill="#d28a2a"/>
+    </g>
+    <text x="520" y="336" font-size="12.5" font-weight="700" fill="#1e4d7b" text-anchor="middle">Cuadrícula</text>
+    <text x="520" y="354" font-size="10.5" fill="#1f1f1f" text-anchor="middle" font-family="Consolas, monospace">GridLayoutManager</text>
+    <text x="520" y="374" font-size="11" fill="#555" text-anchor="middle">Perfil de Instagram, Google Fotos</text>
+  </g>
+
+  <g>
+    <rect x="640" y="20" width="170" height="290" rx="20" fill="#fff" stroke="#1e4d7b" stroke-width="2.5"/>
+    <g clip-path="url(#c4)">
+      <rect x="650" y="50" width="150" height="240" fill="#eef4fa"/>
+      <rect x="653" y="53" width="70" height="100" rx="6" fill="#2f6fa8"/>
+      <rect x="653" y="157" width="70" height="60" rx="6" fill="#d28a2a"/>
+      <rect x="653" y="221" width="70" height="90" rx="6" fill="#8e44ad"/>
+      <rect x="727" y="53" width="70" height="60" rx="6" fill="#1ca764"/>
+      <rect x="727" y="117" width="70" height="120" rx="6" fill="#8e44ad"/>
+      <rect x="727" y="241" width="70" height="70" rx="6" fill="#2f6fa8"/>
+    </g>
+    <text x="725" y="336" font-size="12.5" font-weight="700" fill="#1e4d7b" text-anchor="middle">Cuadrícula escalonada</text>
+    <text x="725" y="354" font-size="10.5" fill="#1f1f1f" text-anchor="middle" font-family="Consolas, monospace">StaggeredGridLayoutManager</text>
+    <text x="725" y="374" font-size="11" fill="#555" text-anchor="middle">Pinterest</text>
+  </g>
+</svg>
